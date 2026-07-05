@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Resolve | Notifications History</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(225, 226, 237, 0.5);
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+        }
+        .glass-card:hover {
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.08);
+        }
+        .timeline-line {
+            background: linear-gradient(to bottom, #dbe1ff 0%, #004ac6 50%, #dbe1ff 100%);
+        }
+        .tap-highlight-transparent {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "background": "#faf8ff",
+                      "on-tertiary-fixed-variant": "#7d2d00",
+                      "on-primary": "#ffffff",
+                      "on-secondary-fixed-variant": "#38485d",
+                      "surface-container-high": "#e7e7f3",
+                      "surface": "#faf8ff",
+                      "surface-variant": "#e1e2ed",
+                      "tertiary": "#943700",
+                      "on-primary-fixed": "#00174b",
+                      "on-secondary": "#ffffff",
+                      "secondary": "#505f76",
+                      "on-secondary-container": "#54647a",
+                      "on-background": "#191b23",
+                      "tertiary-fixed": "#ffdbcd",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "error": "#ba1a1a",
+                      "error-container": "#ffdad6",
+                      "primary-fixed": "#dbe1ff",
+                      "primary-container": "#2563eb",
+                      "secondary-fixed": "#d3e4fe",
+                      "surface-container": "#ededf9",
+                      "on-tertiary-container": "#ffede6",
+                      "surface-bright": "#faf8ff",
+                      "inverse-on-surface": "#f0f0fb",
+                      "on-tertiary-fixed": "#360f00",
+                      "inverse-surface": "#2e3039",
+                      "surface-container-low": "#f3f3fe",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed-dim": "#b7c8e1",
+                      "tertiary-fixed-dim": "#ffb596",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-container": "#eeefff",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "secondary-container": "#d0e1fb",
+                      "on-surface-variant": "#434655",
+                      "outline-variant": "#c3c6d7",
+                      "surface-container-highest": "#e1e2ed",
+                      "on-surface": "#191b23",
+                      "primary": "#004ac6",
+                      "surface-tint": "#0053db",
+                      "outline": "#737686",
+                      "inverse-primary": "#b4c5ff",
+                      "on-error": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "surface-dim": "#d9d9e5",
+                      "on-secondary-fixed": "#0b1c30",
+                      "tertiary-container": "#bc4800"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "xl": "40px",
+                      "container-max": "1440px",
+                      "unit": "4px",
+                      "sm": "8px",
+                      "lg": "24px",
+                      "md": "16px",
+                      "margin-mobile": "16px",
+                      "xs": "4px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "body-lg": ["Inter"],
+                      "label-md": ["Inter"],
+                      "display-lg": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "body-md": ["Inter"],
+                      "headline-sm": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "headline-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Top Navigation Bar -->
+<header class="bg-surface/80 backdrop-blur-md sticky top-0 z-50 border-b border-outline-variant/50 shadow-sm">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-lg max-w-container-max mx-auto h-16">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary p-2 hover:bg-surface-container-low transition-colors rounded-full md:hidden">menu</button>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">Smart Resolve</h1>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-3 py-1 rounded-lg font-label-md text-label-md" href="#">Dashboard</a>
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-3 py-1 rounded-lg font-label-md text-label-md" href="#">New</a>
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-3 py-1 rounded-lg font-label-md text-label-md" href="#">History</a>
+<a class="text-primary font-semibold font-label-md text-label-md border-b-2 border-primary pt-1" href="#">Alerts</a>
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-3 py-1 rounded-lg font-label-md text-label-md" href="#">Settings</a>
+</nav>
+<div class="flex items-center gap-3">
+<button class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-surface-container-low rounded-full">search</button>
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a senior government administrator with a warm, confident expression. The lighting is soft and corporate, with a clean, minimalist office background in a light-mode aesthetic. The color palette is composed of soft blues, whites, and greys, matching a modern productivity software interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUqEyR_1AwGmPoHe6iYTpWjMg4hWNA4gJYOz3Xmz6hgxA1TlGSGL8II9rQJOLdIj50pZ5tMEM42sI8LYNo0ZNlP3sPv2yNl7s_xWfuuxUW3jomoTfEEROVUkUw7foI0jsjkYrCE9b5lGTyjuQDIOAxt8QxyZ0hAAnYQ9tdX-eQcslyV8yKtJwtfG1aR1isOo2OkSC4W5bZiqWZk692ZM6Er5NwHgw0IKubQ4H4FppYLahxBeim5P8h"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-lg py-xl">
+<div class="flex flex-col md:flex-row gap-lg">
+<!-- Left Panel: Sidebar Summary (Glassmorphic) -->
+<aside class="md:w-80 space-y-md">
+<div class="glass-card p-lg rounded-xl">
+<h2 class="text-headline-sm font-headline-sm text-on-surface mb-sm">Alert Overview</h2>
+<p class="text-body-md text-on-surface-variant mb-lg">Tracking 4 critical updates for Case #774-QX.</p>
+<div class="space-y-sm">
+<div class="flex items-center justify-between p-md bg-primary-container/10 rounded-lg">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-label-md font-label-md text-primary">Resolved</span>
+</div>
+<span class="text-headline-sm font-headline-sm text-primary">1</span>
+</div>
+<div class="flex items-center justify-between p-md bg-surface-container-high rounded-lg">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline">pending</span>
+<span class="text-label-md font-label-md text-on-surface-variant">Ongoing</span>
+</div>
+<span class="text-headline-sm font-headline-sm text-on-surface">3</span>
+</div>
+</div>
+</div>
+<!-- Featured Image Card -->
+<div class="relative h-64 rounded-xl overflow-hidden shadow-sm group">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A cinematic, wide-angle shot of a clean, modern city street with a public works vehicle parked neatly by the curb. Professional officers in high-visibility blue vests are inspecting infrastructure. The atmosphere is bright and efficient, using a light-mode color palette of sky blue, crisp white, and deep cobalt. The style is soft minimalism with a focus on trust and transparency." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAtj1WjZ-ZaJIXUKP61Cff99u0QgXy9a7ro4pglCgQi3PD9FNvgZldb8HEfHAvviXj8GEVR-nvkAGhFy8OnadNdPx4niw3_oMNqe4XkD_3DG91fv3dc8RH86A1VV606B_dwzIuafEytCUX343FxSKDhyeGOPzHlZi8U2Bw0IvniBEITOEupFIlJF_JgVaXd86Ku-XjcYUQyZDvcP7tBiwsPL4v_1lbPOXarOyBAlkg3o8YfXXjoxG3n')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 to-transparent flex items-end p-lg">
+<p class="text-white text-body-md font-medium">Smart monitoring systems are active in your district.</p>
+</div>
+</div>
+</aside>
+<!-- Right Panel: Timeline History -->
+<section class="flex-1">
+<div class="flex items-center justify-between mb-xl">
+<h2 class="text-headline-lg font-headline-lg text-on-surface">Activity Timeline</h2>
+<div class="flex gap-sm">
+<button class="bg-surface-container-highest px-md py-xs rounded-full text-label-md font-label-md text-on-surface-variant flex items-center gap-1 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-xs">filter_list</span> Filter
+                        </button>
+</div>
+</div>
+<!-- Timeline Component -->
+<div class="relative ml-4 md:ml-8" id="notificationsTimeline">
+<!-- Vertical Line -->
+<div class="absolute left-0 top-0 bottom-0 w-1 timeline-line rounded-full opacity-20 -translate-x-1/2"></div>
+<!-- Timeline Item: Resolution Verified (fallback content, replaced by script) -->
+<div class="relative pl-lg pb-xl">
+<div class="absolute left-0 top-0 w-8 h-8 -translate-x-1/2 bg-primary text-on-primary rounded-full flex items-center justify-center shadow-md z-10">
+<span class="material-symbols-outlined text-md" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<div class="glass-card p-lg rounded-xl transition-all duration-300">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-sm mb-sm">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Resolution Verified</h3>
+<span class="text-label-md font-label-md text-primary bg-primary-fixed px-md py-1 rounded-full">Just Now</span>
+</div>
+<p class="text-body-md text-on-surface-variant leading-relaxed">
+                                The issue has been formally inspected and verified by the Quality Assurance team. Case #774-QX is now marked as <span class="text-primary font-bold">Resolved</span>.
+                            </p>
+<div class="mt-lg flex gap-md">
+<button class="text-primary font-bold text-label-md border border-primary px-lg py-sm rounded-lg hover:bg-primary hover:text-white transition-all">Download Report</button>
+<button class="text-on-surface-variant font-bold text-label-md px-lg py-sm hover:underline">Rate Experience</button>
+</div>
+</div>
+</div>
+<!-- Timeline Item: Field Officer Site Visit -->
+<div class="relative pl-lg pb-xl">
+<div class="absolute left-0 top-0 w-8 h-8 -translate-x-1/2 bg-surface-container-highest text-primary border-2 border-primary rounded-full flex items-center justify-center shadow-sm z-10">
+<span class="material-symbols-outlined text-md">engineering</span>
+</div>
+<div class="glass-card p-lg rounded-xl">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-sm mb-sm">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Field Officer Site Visit</h3>
+<span class="text-label-md font-label-md text-on-surface-variant">Oct 24, 2024 • 14:30 PM</span>
+</div>
+<p class="text-body-md text-on-surface-variant">
+                                Officer <span class="font-semibold">M. Thompson</span> performed an on-site assessment. The damage was cataloged and temporary safety measures were installed.
+                            </p>
+<div class="mt-md flex gap-sm">
+<div class="w-16 h-16 rounded-lg overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A high-resolution close-up photograph of a professional pavement repair site. The image shows fresh, high-quality asphalt meeting existing road surface, with yellow safety markings visible. The lighting is crisp afternoon sun, creating a clean, well-documented technical feel. Colors follow a light-mode palette of greys, whites, and vibrant safety yellows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDB8Q6RzFfxtyAgSFFxWMqZ_bdVueKveyYpZwL_t0_YUdeOdY2mYYp2kSK-6iML3ZhLXp2jOoeNbwaTc4HTHcoRBT3N37ZIJTXW4Y_LGSUx9TLYMZRlrow3uLumj3LZUtM09CpKrnO1ZHZl5vrIHkzVZqJHPL-N0_njb2zrqKFxZwxLQUkK9Oxd5EPEmtrsScDMLIJVYxQVHmKtL9s-rrmPguFBh5aMo2GxRQ3KPMLstA2ZA3-nPwSd"/>
+</div>
+<div class="w-16 h-16 rounded-lg overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A technical site inspection photo showing a digital tablet displaying infrastructure data overlaid against a real-world city intersection. The mood is precise and technological, emphasizing data-driven governance. The lighting is bright and even, reinforcing the modern portal's light-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCowW_o_1MoKhFLols_wy85bebzmkh01tnqXI68TsdCI85fgbdvBtt2k60EBOoM2E8JkJxOSrp2o1LTpfi-WazMfeAcsftSCBYfuCRvtqojmYlbyFw41XgZpIKTbfFFBQA5OcAt02rvc-wgp1v8WHSwCdxL-rx0ITbyYMBl8z4gnWca2j9jvb6CmFtVMFPk_iiV1gRbNkzbPxRq2gjIsfbl4RhGUTscpgZwv4ioi0btVfwbb98QiTha"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Timeline Item: Assigned to Public Works -->
+<div class="relative pl-lg pb-xl">
+<div class="absolute left-0 top-0 w-8 h-8 -translate-x-1/2 bg-surface-container-highest text-on-surface-variant border-2 border-outline rounded-full flex items-center justify-center shadow-sm z-10">
+<span class="material-symbols-outlined text-md">work_history</span>
+</div>
+<div class="glass-card p-lg rounded-xl opacity-80">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-sm mb-sm">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Assigned to Public Works</h3>
+<span class="text-label-md font-label-md text-on-surface-variant">Oct 23, 2024 • 09:15 AM</span>
+</div>
+<p class="text-body-md text-on-surface-variant">
+                                Your complaint was triaged and assigned to the <span class="font-semibold text-secondary">Department of Public Works - Infrastructure Division</span> for prioritization.
+                            </p>
+</div>
+</div>
+<!-- Timeline Item: Complaint Submitted -->
+<div class="relative pl-lg">
+<div class="absolute left-0 top-0 w-8 h-8 -translate-x-1/2 bg-surface-container-highest text-on-surface-variant border-2 border-outline rounded-full flex items-center justify-center shadow-sm z-10">
+<span class="material-symbols-outlined text-md">assignment</span>
+</div>
+<div class="glass-card p-lg rounded-xl opacity-60">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-sm mb-sm">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Complaint #123 Submitted</h3>
+<span class="text-label-md font-label-md text-on-surface-variant">Oct 22, 2024 • 11:04 AM</span>
+</div>
+<p class="text-body-md text-on-surface-variant">
+                                Initial report filed via Smart Resolve Web Portal. Category: Road Maintenance. Location: 4th Avenue &amp; Pine.
+                            </p>
+</div>
+</div>
+</div>
+<!-- Load More / History Action -->
+<div class="mt-xl flex justify-center">
+<button class="flex items-center gap-2 px-xl py-md bg-surface-container-low text-primary font-bold rounded-full hover:bg-surface-container-high transition-all active:scale-95">
+<span class="material-symbols-outlined">expand_more</span>
+                        Show Full History
+                    </button>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-xl px-lg bg-surface-container-lowest border-t border-outline-variant/50 flex flex-col md:flex-row justify-between items-center gap-md mb-24 md:mb-0">
+<div class="flex flex-col items-center md:items-start gap-xs">
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface">GovResolve Portal</span>
+<p class="text-body-md text-on-surface-variant opacity-80">© 2024 GovResolve Portal. All rights reserved.</p>
+</div>
+<nav class="flex flex-wrap justify-center gap-lg">
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Support</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Accessibility</a>
+</nav>
+</footer>
+<!-- Bottom Navigation Bar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface/90 backdrop-blur-xl border-t border-outline-variant/30 md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 tap-highlight-transparent active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 tap-highlight-transparent active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="text-label-md font-label-md mt-1">New</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 tap-highlight-transparent active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="text-label-md font-label-md mt-1">History</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 tap-highlight-transparent active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">notifications</span>
+<span class="text-label-md font-label-md mt-1">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 tap-highlight-transparent active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md font-label-md mt-1">Settings</span>
+</a>
+</nav>
+<!-- FAB for quick action (Mobile Only) -->
+<button class="fixed right-6 bottom-24 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center md:hidden z-40 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-size: 32px;">edit_document</span>
+</button>
+<script>
+        // Micro-interactions for Timeline cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+                card.style.transition = 'transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+    <script type="module">
+        import { getNotifications, markNotificationRead } from "../assets/api.js";
+        import { requireSession } from "../assets/session.js";
+
+        const user = requireSession();
+
+        function formatDateTime(ts) {
+            if (!ts) return '—';
+            const d = ts.toDate ? ts.toDate() : new Date(ts);
+            return d.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        async function renderNotifications() {
+            if (!user) return;
+            const timeline = document.getElementById('notificationsTimeline');
+
+            try {
+                const notifications = await getNotifications(user.id);
+
+                if (notifications.length === 0) {
+                    timeline.innerHTML = '<div class="absolute left-0 top-0 bottom-0 w-1 timeline-line rounded-full opacity-20 -translate-x-1/2"></div><div class="pl-lg text-on-surface-variant">No notifications yet.</div>';
+                    return;
+                }
+
+                timeline.innerHTML = '<div class="absolute left-0 top-0 bottom-0 w-1 timeline-line rounded-full opacity-20 -translate-x-1/2"></div>' +
+                    notifications.map((n, i) => `
+                        <div class="relative pl-lg ${i === notifications.length - 1 ? '' : 'pb-xl'}" data-id="${n.id}">
+                            <div class="absolute left-0 top-0 w-8 h-8 -translate-x-1/2 ${n.read ? 'bg-surface-container-highest text-on-surface-variant border-2 border-outline' : 'bg-primary text-on-primary'} rounded-full flex items-center justify-center shadow-sm z-10">
+                                <span class="material-symbols-outlined text-md">${n.read ? 'notifications' : 'notifications_active'}</span>
+                            </div>
+                            <div class="glass-card p-lg rounded-xl ${n.read ? 'opacity-70' : ''}">
+                                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-sm mb-sm">
+                                    <h3 class="text-headline-sm font-headline-sm text-on-surface">${escapeHtml(n.title || 'Notification')}</h3>
+                                    <span class="text-label-md font-label-md text-on-surface-variant">${formatDateTime(n.createdAt)}</span>
+                                </div>
+                                <p class="text-body-md text-on-surface-variant leading-relaxed">${escapeHtml(n.message || '')}</p>
+                                ${n.read ? '' : '<button class="mt-md text-primary font-bold text-label-md border border-primary px-lg py-sm rounded-lg hover:bg-primary hover:text-white transition-all mark-read-btn">Mark as read</button>'}
+                            </div>
+                        </div>
+                    `).join('');
+
+                timeline.querySelectorAll('.mark-read-btn').forEach((btn) => {
+                    btn.addEventListener('click', async (e) => {
+                        const container = e.target.closest('[data-id]');
+                        const id = container.getAttribute('data-id');
+                        await markNotificationRead(id);
+                        renderNotifications();
+                    });
+                });
+            } catch (err) {
+                console.error(err);
+                timeline.innerHTML = `<div class="pl-lg text-error">Failed to load notifications: ${escapeHtml(err.message)}</div>`;
+            }
+        }
+
+        renderNotifications();
+    </script>
+</body></html>

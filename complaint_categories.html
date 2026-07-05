@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Resolve - Complaint Categories</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "background": "#faf8ff",
+                "on-tertiary-fixed-variant": "#7d2d00",
+                "on-primary": "#ffffff",
+                "on-secondary-fixed-variant": "#38485d",
+                "surface-container-high": "#e7e7f3",
+                "surface": "#faf8ff",
+                "surface-variant": "#e1e2ed",
+                "tertiary": "#943700",
+                "on-primary-fixed": "#00174b",
+                "on-secondary": "#ffffff",
+                "secondary": "#505f76",
+                "on-secondary-container": "#54647a",
+                "on-background": "#191b23",
+                "tertiary-fixed": "#ffdbcd",
+                "primary-fixed-dim": "#b4c5ff",
+                "error": "#ba1a1a",
+                "error-container": "#ffdad6",
+                "primary-fixed": "#dbe1ff",
+                "primary-container": "#2563eb",
+                "secondary-container": "#d0e1fb",
+                "on-tertiary-container": "#ffede6",
+                "surface-bright": "#faf8ff",
+                "inverse-on-surface": "#f0f0fb",
+                "on-tertiary-fixed": "#360f00",
+                "inverse-surface": "#2e3039",
+                "surface-container-low": "#f3f3fe",
+                "on-tertiary": "#ffffff",
+                "secondary-fixed-dim": "#b7c8e1",
+                "tertiary-fixed-dim": "#ffb596",
+                "surface-container-lowest": "#ffffff",
+                "on-primary-container": "#eeefff",
+                "on-primary-fixed-variant": "#003ea8",
+                "on-surface-variant": "#434655",
+                "outline-variant": "#c3c6d7",
+                "surface-container-highest": "#e1e2ed",
+                "on-surface": "#191b23",
+                "primary": "#004ac6",
+                "surface-tint": "#0053db",
+                "outline": "#737686",
+                "inverse-primary": "#b4c5ff",
+                "on-error": "#ffffff",
+                "on-error-container": "#93000a",
+                "surface-dim": "#d9d9e5",
+                "on-secondary-fixed": "#0b1c30",
+                "tertiary-container": "#bc4800"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "gutter": "24px",
+                "xl": "40px",
+                "container-max": "1440px",
+                "unit": "4px",
+                "sm": "8px",
+                "lg": "24px",
+                "md": "16px",
+                "margin-mobile": "16px",
+                "xs": "4px"
+            },
+            "fontFamily": {
+                "headline-lg-mobile": ["Plus Jakarta Sans"],
+                "body-lg": ["Inter"],
+                "label-md": ["Inter"],
+                "display-lg": ["Plus Jakarta Sans"],
+                "headline-lg": ["Plus Jakarta Sans"],
+                "headline-md": ["Plus Jakarta Sans"],
+                "body-md": ["Inter"],
+                "headline-sm": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                "headline-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(225, 226, 237, 0.5);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+            border-color: #004ac6;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .active-pill {
+            transition: all 0.2s ease-in-out;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-24 md:pb-0">
+<!-- Top AppBar (Mobile/Desktop) -->
+<header class="bg-surface/80 backdrop-blur-md text-primary sticky top-0 full-width z-50 border-b border-outline-variant/50 shadow-sm">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-lg max-w-container-max mx-auto h-16">
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-primary hover:bg-surface-container-low p-2 rounded-full transition-colors">menu</button>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">Smart Resolve</h1>
+</div>
+<nav class="hidden md:flex items-center gap-lg">
+<a class="text-primary font-semibold text-label-md font-label-md" href="#">Dashboard</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">New Request</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Public Map</a>
+</nav>
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined">person</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-lg py-xl">
+<!-- Hero Section -->
+<section class="mb-xl text-center md:text-left">
+<h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-on-background mb-sm">Select a Category</h2>
+<p class="text-body-lg text-on-surface-variant max-w-2xl">Browse the service categories below to report an issue. Your request will be automatically routed to the appropriate municipal department.</p>
+</section>
+<!-- Category Grid (Bento Style) -->
+<div class="bento-grid">
+<!-- Category Card: Road Damage -->
+<div class="glass-card rounded-xl p-lg flex flex-col justify-between group">
+<div>
+<div class="w-12 h-12 rounded-lg bg-primary-fixed flex items-center justify-center mb-md text-primary">
+<span class="material-symbols-outlined text-[32px]">add_road</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-xs">Road Damage</h3>
+<p class="text-body-md text-on-surface-variant mb-md">Report potholes, cracks, or hazardous road conditions in your neighborhood.</p>
+</div>
+<button class="w-full bg-primary text-on-primary py-3 rounded-lg font-semibold hover:bg-primary/90 transition-all active:scale-95 flex items-center justify-center gap-2" data-category="infrastructure">
+                    Report Issue
+                    <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+<!-- Category Card: Street Light -->
+<div class="glass-card rounded-xl p-lg flex flex-col justify-between group">
+<div>
+<div class="w-12 h-12 rounded-lg bg-amber-100 flex items-center justify-center mb-md text-amber-700">
+<span class="material-symbols-outlined text-[32px]">lightbulb</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-xs">Street Light</h3>
+<p class="text-body-md text-on-surface-variant mb-md">Report non-functional street lamps or flickering lights on public walkways.</p>
+</div>
+<button class="w-full border border-outline text-primary py-3 rounded-lg font-semibold hover:bg-primary-container/10 transition-all active:scale-95 flex items-center justify-center gap-2" data-category="infrastructure">
+                    Report Issue
+                </button>
+</div>
+<!-- Category Card: Garbage Collection -->
+<div class="glass-card rounded-xl p-lg flex flex-col justify-between group">
+<div>
+<div class="w-12 h-12 rounded-lg bg-green-100 flex items-center justify-center mb-md text-green-700">
+<span class="material-symbols-outlined text-[32px]">delete</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-xs">Garbage Collection</h3>
+<p class="text-body-md text-on-surface-variant mb-md">Request pickup for missed trash collections or report illegal dumping.</p>
+</div>
+<button class="w-full border border-outline text-primary py-3 rounded-lg font-semibold hover:bg-primary-container/10 transition-all active:scale-95 flex items-center justify-center gap-2" data-category="sanitation">
+                    Report Issue
+                </button>
+</div>
+<!-- Category Card: Water Supply -->
+<div class="glass-card rounded-xl p-lg flex flex-col justify-between group">
+<div>
+<div class="w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center mb-md text-blue-700">
+<span class="material-symbols-outlined text-[32px]">water_drop</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-xs">Water Supply</h3>
+<p class="text-body-md text-on-surface-variant mb-md">Report pipe leaks, low pressure, or water quality concerns at your residence.</p>
+</div>
+<button class="w-full border border-outline text-primary py-3 rounded-lg font-semibold hover:bg-primary-container/10 transition-all active:scale-95 flex items-center justify-center gap-2" data-category="other">
+                    Report Issue
+                </button>
+</div>
+<!-- Category Card: Drainage -->
+<div class="glass-card rounded-xl p-lg flex flex-col justify-between group">
+<div>
+<div class="w-12 h-12 rounded-lg bg-slate-200 flex items-center justify-center mb-md text-slate-700">
+<span class="material-symbols-outlined text-[32px]">waves</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-xs">Drainage</h3>
+<p class="text-body-md text-on-surface-variant mb-md">File complaints regarding blocked drains, flooding, or stagnant water issues.</p>
+</div>
+<button class="w-full border border-outline text-primary py-3 rounded-lg font-semibold hover:bg-primary-container/10 transition-all active:scale-95 flex items-center justify-center gap-2" data-category="sanitation">
+                    Report Issue
+                </button>
+</div>
+<!-- Category Card: Parks & Recreation -->
+<div class="glass-card rounded-xl p-lg flex flex-col justify-between group">
+<div>
+<div class="w-12 h-12 rounded-lg bg-emerald-100 flex items-center justify-center mb-md text-emerald-700">
+<span class="material-symbols-outlined text-[32px]">park</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-xs">Parks &amp; Rec</h3>
+<p class="text-body-md text-on-surface-variant mb-md">Report broken playground equipment or maintenance needs in public parks.</p>
+</div>
+<button class="w-full border border-outline text-primary py-3 rounded-lg font-semibold hover:bg-primary-container/10 transition-all active:scale-95 flex items-center justify-center gap-2" data-category="other">
+                    Report Issue
+                </button>
+</div>
+<!-- Category Card: Traffic Signals -->
+<div class="glass-card rounded-xl p-lg flex flex-col justify-between group">
+<div>
+<div class="w-12 h-12 rounded-lg bg-rose-100 flex items-center justify-center mb-md text-rose-700">
+<span class="material-symbols-outlined text-[32px]">traffic</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-xs">Traffic Signals</h3>
+<p class="text-body-md text-on-surface-variant mb-md">Malfunctioning traffic lights, obscured signs, or pedestrian crossing faults.</p>
+</div>
+<button class="w-full border border-outline text-primary py-3 rounded-lg font-semibold hover:bg-primary-container/10 transition-all active:scale-95 flex items-center justify-center gap-2" data-category="safety">
+                    Report Issue
+                </button>
+</div>
+<!-- Category Card: Animal Control -->
+<div class="glass-card rounded-xl p-lg flex flex-col justify-between group">
+<div>
+<div class="w-12 h-12 rounded-lg bg-orange-100 flex items-center justify-center mb-md text-orange-700">
+<span class="material-symbols-outlined text-[32px]">pets</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-xs">Animal Control</h3>
+<p class="text-body-md text-on-surface-variant mb-md">Report stray animals, nuisance wildlife, or animal welfare concerns.</p>
+</div>
+<button class="w-full border border-outline text-primary py-3 rounded-lg font-semibold hover:bg-primary-container/10 transition-all active:scale-95 flex items-center justify-center gap-2" data-category="safety">
+                    Report Issue
+                </button>
+</div>
+</div>
+<!-- Support Section -->
+<section class="mt-xl grid md:grid-cols-2 gap-lg items-center bg-surface-container-low rounded-xl p-lg border border-outline-variant/30">
+<div>
+<h4 class="text-headline-sm font-headline-sm text-on-surface mb-xs">Can't find the right category?</h4>
+<p class="text-body-md text-on-surface-variant">Our general assistance team is ready to help you classify your request correctly.</p>
+</div>
+<div class="flex justify-end gap-md">
+<button class="bg-surface-container-highest text-on-surface-variant px-lg py-3 rounded-lg font-semibold hover:bg-surface-variant transition-colors">General Inquiry</button>
+<button class="bg-primary-container text-on-primary-container px-lg py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity">Contact Support</button>
+</div>
+</section>
+</main>
+<!-- Navigation Shell Logic for Mobile -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface/90 backdrop-blur-xl border-t border-outline-variant/30 shadow-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+<span class="text-label-md font-label-md">New</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="text-label-md font-label-md">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="text-label-md font-label-md">Alerts</span>
+</a>
+</nav>
+<!-- Footer -->
+<footer class="w-full py-xl px-lg flex flex-col md:flex-row justify-between items-center gap-md bg-surface-container-lowest border-t border-outline-variant/50">
+<div class="flex flex-col gap-xs items-center md:items-start">
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface">Smart Resolve</span>
+<p class="text-body-md font-body-md text-on-surface-variant">© 2024 GovResolve Portal. All rights reserved.</p>
+</div>
+<div class="flex gap-lg">
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Support</a>
+</div>
+</footer>
+<script>
+        // Simple Micro-interaction: Smooth hover states and ripple-like feel for cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                // Potential for more complex animations
+            });
+        });
+    </script>
+    <script type="module">
+        // Route each category card's "Report Issue" button to the submit
+        // complaint form with the category pre-selected.
+        document.querySelectorAll('button[data-category]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const category = btn.getAttribute('data-category');
+                window.location.href = `../submit_complaint/code.html?category=${encodeURIComponent(category)}`;
+            });
+        });
+    </script>
+</body></html>

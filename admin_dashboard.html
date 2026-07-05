@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Resolve Admin Dashboard</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#faf8ff",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "surface-container-high": "#e7e7f3",
+                        "surface": "#faf8ff",
+                        "surface-variant": "#e1e2ed",
+                        "tertiary": "#943700",
+                        "on-primary-fixed": "#00174b",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#505f76",
+                        "on-secondary-container": "#54647a",
+                        "on-background": "#191b23",
+                        "tertiary-fixed": "#ffdbcd",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#dbe1ff",
+                        "primary-container": "#2563eb",
+                        "secondary-container": "#d0e1fb",
+                        "on-tertiary-container": "#ffede6",
+                        "surface-bright": "#faf8ff",
+                        "inverse-on-surface": "#f0f0fb",
+                        "on-tertiary-fixed": "#360f00",
+                        "inverse-surface": "#2e3039",
+                        "surface-container-low": "#f3f3fe",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#eeefff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-surface-variant": "#434655",
+                        "outline-variant": "#c3c6d7",
+                        "surface-container-highest": "#e1e2ed",
+                        "on-surface": "#191b23",
+                        "primary": "#004ac6",
+                        "surface-tint": "#0053db",
+                        "outline": "#737686",
+                        "inverse-primary": "#b4c5ff",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#d9d9e5",
+                        "on-secondary-fixed": "#0b1c30",
+                        "tertiary-container": "#bc4800"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "xl": "40px",
+                        "container-max": "1440px",
+                        "unit": "4px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "margin-mobile": "16px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(225, 226, 237, 0.5);
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+        }
+        .glass-card:hover {
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.08);
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+        }
+        .chart-bar {
+            transition: height 1s ease-out;
+        }
+        body {
+            background-color: #faf8ff;
+            color: #191b23;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c3c6d7;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-background overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface/80 backdrop-blur-md sticky top-0 z-50 border-b border-outline-variant/50 shadow-sm">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-lg max-w-container-max mx-auto h-16">
+<div class="flex items-center gap-4">
+<button class="md:hidden p-2 hover:bg-surface-container-low transition-colors rounded-full active:scale-95 duration-150 ease-in-out">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">Smart Resolve</h1>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-primary font-semibold text-label-md font-label-md flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span> Dashboard
+                </a>
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-lg px-3 py-2 text-label-md font-label-md flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[20px]">history</span> Records
+                </a>
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-lg px-3 py-2 text-label-md font-label-md flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[20px]">notifications</span> Alerts
+                </a>
+</nav>
+<div class="flex items-center gap-3">
+<div class="hidden md:block text-right">
+<p class="text-label-md font-bold text-on-surface">Alex Morgan</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Administrator</p>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-primary-fixed overflow-hidden bg-surface-container-highest cursor-pointer active:scale-95 duration-150">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a senior government administrator, mid-40s with a confident expression, wearing a navy blue blazer over a crisp white shirt. The background is a soft-focus office environment with subtle wood textures and clean lighting. The visual style is high-end corporate photography with natural, warm tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAst2kiuZjN0DTzbArARWpXU_VLafRtXY4HYNCRbH3ha0TobRB1w2NgNVTdFNRw2e9zsv0t6D3VnVpeLt12puLCkp12-D6FlFrtZMtChc1dI3T3-_SwldgPxVaDtaamzgbiklc-1072Y_Nn0lZPiBxWorblga6kbwD0ISWel-pbATMJjJ_SCVVc3S3KU3xm444pU0cLMnwHEUtCcq8BYxV1TxHDZdRY8AywMJukjZU7-7qoK-vxADE3"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex max-w-container-max mx-auto min-h-screen">
+<!-- NavigationDrawer (Desktop Only) -->
+<aside class="hidden md:flex flex-col w-72 bg-surface border-r border-outline-variant/20 h-[calc(100vh-64px)] sticky top-16 p-4">
+<div class="mb-8 p-4 bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-4 mb-2">
+<div class="w-12 h-12 rounded-lg bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">shield_person</span>
+</div>
+<div>
+<h2 class="text-headline-sm font-headline-sm">Alex Morgan</h2>
+<p class="text-body-md text-on-surface-variant">Dept. of Justice</p>
+</div>
+</div>
+</div>
+<nav class="space-y-2">
+<a class="flex items-center gap-4 bg-secondary-container text-on-secondary-container font-bold rounded-lg px-4 py-3 transition-all" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="text-body-md font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-3 rounded-lg" href="#">
+<span class="material-symbols-outlined">edit_document</span>
+<span class="text-body-md font-body-md">Submit Complaint</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-3 rounded-lg" href="#">
+<span class="material-symbols-outlined">folder_shared</span>
+<span class="text-body-md font-body-md">My Records</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-3 rounded-lg" href="#">
+<span class="material-symbols-outlined">mail</span>
+<span class="text-body-md font-body-md">Inbox</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-3 rounded-lg" href="#">
+<span class="material-symbols-outlined">tune</span>
+<span class="text-body-md font-body-md">System Settings</span>
+</a>
+</nav>
+<div class="mt-auto p-4 bg-error-container/20 rounded-xl border border-error/10">
+<p class="text-label-md font-bold text-error mb-1">System Alert</p>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">Server maintenance scheduled for 02:00 AM UTC tonight.</p>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 p-margin-mobile md:p-lg pb-24 md:pb-lg">
+<!-- Breadcrumbs & Action -->
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-xl gap-4">
+<div>
+<h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-on-background">System Overview</h2>
+<p class="text-body-md text-on-surface-variant">Real-time resolution analytics and portal management.</p>
+</div>
+<button class="flex items-center justify-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-lg font-bold shadow-md hover:bg-primary/90 transition-all active:scale-95">
+<span class="material-symbols-outlined">download</span>
+                    Export Full Report
+                </button>
+</div>
+<!-- Quick Stats Bento Grid -->
+<div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 mb-xl">
+<div class="glass-card p-4 rounded-xl">
+<div class="flex items-center justify-between mb-2">
+<span class="material-symbols-outlined text-primary">analytics</span>
+<span class="text-[10px] text-primary font-bold bg-primary/10 px-2 py-0.5 rounded-full">+12%</span>
+</div>
+<p class="text-label-md text-on-surface-variant mb-1">Total Complaints</p>
+<p class="text-headline-md font-bold" id="adminStatTotal">—</p>
+</div>
+<div class="glass-card p-4 rounded-xl">
+<div class="flex items-center justify-between mb-2">
+<span class="material-symbols-outlined text-tertiary">pending_actions</span>
+<span class="text-[10px] text-tertiary font-bold bg-tertiary/10 px-2 py-0.5 rounded-full">-3%</span>
+</div>
+<p class="text-label-md text-on-surface-variant mb-1">Pending</p>
+<p class="text-headline-md font-bold" id="adminStatPending">—</p>
+</div>
+<div class="glass-card p-4 rounded-xl">
+<div class="flex items-center justify-between mb-2">
+<span class="material-symbols-outlined text-secondary">assignment_ind</span>
+</div>
+<p class="text-label-md text-on-surface-variant mb-1">Assigned</p>
+<p class="text-headline-md font-bold" id="adminStatAssigned">—</p>
+</div>
+<div class="glass-card p-4 rounded-xl border-b-4 border-b-primary">
+<div class="flex items-center justify-between mb-2">
+<span class="material-symbols-outlined text-green-600">task_alt</span>
+<span class="text-[10px] text-green-600 font-bold bg-green-50 px-2 py-0.5 rounded-full">94%</span>
+</div>
+<p class="text-label-md text-on-surface-variant mb-1">Resolved</p>
+<p class="text-headline-md font-bold" id="adminStatResolved">—</p>
+</div>
+<div class="glass-card p-4 rounded-xl">
+<div class="flex items-center justify-between mb-2">
+<span class="material-symbols-outlined text-primary">groups</span>
+</div>
+<p class="text-label-md text-on-surface-variant mb-1">Total Users</p>
+<p class="text-headline-md font-bold" id="adminStatUsers">—</p>
+</div>
+<div class="glass-card p-4 rounded-xl">
+<div class="flex items-center justify-between mb-2">
+<span class="material-symbols-outlined text-on-surface">badge</span>
+</div>
+<p class="text-label-md text-on-surface-variant mb-1">Staff Count</p>
+<p class="text-headline-md font-bold" id="adminStatStaff">—</p>
+</div>
+</div>
+<!-- Charts Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-xl">
+<!-- Line Chart: Complaints over time -->
+<div class="lg:col-span-2 glass-card p-6 rounded-xl flex flex-col h-[400px]">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-headline-sm font-headline-sm">Complaints Velocity</h3>
+<select class="bg-surface border-outline-variant rounded-lg text-label-md font-label-md px-3 py-1">
+<option>Last 7 Days</option>
+<option>Last 30 Days</option>
+<option>This Year</option>
+</select>
+</div>
+<div class="flex-1 flex items-end gap-2 px-2 pb-6 pt-10 relative">
+<!-- Simulated Chart Grid -->
+<div class="absolute left-0 bottom-6 right-0 border-t border-outline-variant/30"></div>
+<div class="absolute left-0 bottom-[33%] right-0 border-t border-outline-variant/30"></div>
+<div class="absolute left-0 bottom-[66%] right-0 border-t border-outline-variant/30"></div>
+<!-- Visual representation of data bars -->
+<div class="flex-1 flex flex-col items-center justify-end gap-2 group">
+<div class="w-full max-w-[40px] bg-primary/20 hover:bg-primary transition-colors rounded-t-lg chart-bar h-[40%] relative">
+<span class="absolute -top-8 left-1/2 -translate-x-1/2 text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-white px-2 py-1 rounded">124</span>
+</div>
+<span class="text-label-md text-on-surface-variant">Mon</span>
+</div>
+<div class="flex-1 flex flex-col items-center justify-end gap-2 group">
+<div class="w-full max-w-[40px] bg-primary/20 hover:bg-primary transition-colors rounded-t-lg chart-bar h-[65%] relative">
+<span class="absolute -top-8 left-1/2 -translate-x-1/2 text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-white px-2 py-1 rounded">210</span>
+</div>
+<span class="text-label-md text-on-surface-variant">Tue</span>
+</div>
+<div class="flex-1 flex flex-col items-center justify-end gap-2 group">
+<div class="w-full max-w-[40px] bg-primary/20 hover:bg-primary transition-colors rounded-t-lg chart-bar h-[55%] relative">
+<span class="absolute -top-8 left-1/2 -translate-x-1/2 text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-white px-2 py-1 rounded">178</span>
+</div>
+<span class="text-label-md text-on-surface-variant">Wed</span>
+</div>
+<div class="flex-1 flex flex-col items-center justify-end gap-2 group">
+<div class="w-full max-w-[40px] bg-primary/20 hover:bg-primary transition-colors rounded-t-lg chart-bar h-[85%] relative">
+<span class="absolute -top-8 left-1/2 -translate-x-1/2 text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-white px-2 py-1 rounded">340</span>
+</div>
+<span class="text-label-md text-on-surface-variant">Thu</span>
+</div>
+<div class="flex-1 flex flex-col items-center justify-end gap-2 group">
+<div class="w-full max-w-[40px] bg-primary/20 hover:bg-primary transition-colors rounded-t-lg chart-bar h-[70%] relative">
+<span class="absolute -top-8 left-1/2 -translate-x-1/2 text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-white px-2 py-1 rounded">256</span>
+</div>
+<span class="text-label-md text-on-surface-variant">Fri</span>
+</div>
+<div class="flex-1 flex flex-col items-center justify-end gap-2 group">
+<div class="w-full max-w-[40px] bg-primary/20 hover:bg-primary transition-colors rounded-t-lg chart-bar h-[30%] relative">
+<span class="absolute -top-8 left-1/2 -translate-x-1/2 text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-white px-2 py-1 rounded">88</span>
+</div>
+<span class="text-label-md text-on-surface-variant">Sat</span>
+</div>
+<div class="flex-1 flex flex-col items-center justify-end gap-2 group">
+<div class="w-full max-w-[40px] bg-primary/20 hover:bg-primary transition-colors rounded-t-lg chart-bar h-[25%] relative">
+<span class="absolute -top-8 left-1/2 -translate-x-1/2 text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-white px-2 py-1 rounded">62</span>
+</div>
+<span class="text-label-md text-on-surface-variant">Sun</span>
+</div>
+</div>
+</div>
+<!-- Pie Chart Simulation: Category distribution -->
+<div class="glass-card p-6 rounded-xl flex flex-col h-[400px]">
+<h3 class="text-headline-sm font-headline-sm mb-6">Distribution</h3>
+<div class="flex-1 flex items-center justify-center relative">
+<!-- Doughnut Chart Shape -->
+<div class="w-48 h-48 rounded-full border-[24px] border-primary relative flex items-center justify-center">
+<div class="absolute inset-[-24px] rounded-full border-[24px] border-secondary-container border-l-transparent border-b-transparent rotate-45"></div>
+<div class="text-center">
+<p class="text-headline-md font-bold">14k</p>
+<p class="text-[10px] text-on-surface-variant uppercase">Total</p>
+</div>
+</div>
+</div>
+<div class="space-y-3 mt-4">
+<div class="flex items-center justify-between text-body-md">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span> Infrastructure
+                            </div>
+<span class="font-bold">45%</span>
+</div>
+<div class="flex items-center justify-between text-body-md">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary-container"></span> Public Health
+                            </div>
+<span class="font-bold">30%</span>
+</div>
+<div class="flex items-center justify-between text-body-md">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-outline-variant"></span> Other
+                            </div>
+<span class="font-bold">25%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Complex Tables Section -->
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+<!-- Top Performing Departments -->
+<div class="glass-card rounded-xl overflow-hidden">
+<div class="p-6 border-b border-outline-variant/30 flex justify-between items-center">
+<h3 class="text-headline-sm font-headline-sm">Top Departments</h3>
+<span class="text-label-md text-primary font-bold cursor-pointer hover:underline">View All</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-on-surface-variant text-label-md font-label-md uppercase tracking-wider">
+<tr>
+<th class="px-6 py-4">Department</th>
+<th class="px-6 py-4 text-center">Resolution Rate</th>
+<th class="px-6 py-4 text-right">Volume</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20">
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">commute</span>
+</div>
+<span class="font-bold text-body-md">Transport Bureau</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-green-500" style="width: 98%"></div>
+</div>
+<span class="text-label-md font-bold">98%</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right font-body-md">2,482</td>
+</tr>
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">local_fire_department</span>
+</div>
+<span class="font-bold text-body-md">Public Safety</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-green-500" style="width: 92%"></div>
+</div>
+<span class="text-label-md font-bold">92%</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right font-body-md">1,894</td>
+</tr>
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[18px]">eco</span>
+</div>
+<span class="font-bold text-body-md">Sanitation</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 85%"></div>
+</div>
+<span class="text-label-md font-bold">85%</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right font-body-md">3,120</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Recent Activity/Users: Optimized Card-View for Mobile, Table for Desktop -->
+<div class="glass-card rounded-xl overflow-hidden">
+<div class="p-6 border-b border-outline-variant/30">
+<h3 class="text-headline-sm font-headline-sm">Recent Users</h3>
+</div>
+<div class="divide-y divide-outline-variant/20">
+<!-- Desktop Table Header -->
+<div class="hidden md:grid grid-cols-4 bg-surface-container-low text-on-surface-variant text-label-md font-label-md uppercase tracking-wider px-6 py-4">
+<div>User</div>
+<div>Location</div>
+<div>Activity</div>
+<div class="text-right">Time</div>
+</div>
+<!-- Row 1 -->
+<div class="p-4 md:px-6 md:py-4 grid grid-cols-1 md:grid-cols-4 items-center gap-4 hover:bg-surface-container-high/50 transition-colors">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A small circular avatar of a young woman with curly dark hair and a bright, friendly smile, set against a solid pastel lavender background. Professional headshot quality for a citizen user profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiIayORf6lOrj8qHKh6e5q_j-za289cdEH2B1p_F8NSbxxn26DTn7U7ox6ZyEG6QK_-Rqt_rXtCwiIm5FEYsAr05y_ZSOjx21K-m_MuRb-vhnSv_-r9vQRRldsvNNVTHHcNjBSmQUkvTx1WvmkrIBZGIuN473Fmbi6bHI_XAc1yvUSwKwfTe9h0qQ15ytRriUITGBiBqTpqwrZyz48x2fgTXlUht4UXrUYSU8T9i0rocKeGdVOrRzv"/>
+<div>
+<p class="font-bold text-body-md">Sarah Jenkins</p>
+<p class="text-[11px] text-on-surface-variant">CIT-90412</p>
+</div>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant md:text-on-surface">
+<span class="material-symbols-outlined text-[16px] md:hidden">location_on</span>
+<span class="text-body-md">New York, NY</span>
+</div>
+<div>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-fixed text-primary-fixed-dim border border-primary/10">Submitted Complaint</span>
+</div>
+<div class="text-right text-on-surface-variant text-[12px] italic">2 mins ago</div>
+</div>
+<!-- Row 2 -->
+<div class="p-4 md:px-6 md:py-4 grid grid-cols-1 md:grid-cols-4 items-center gap-4 hover:bg-surface-container-high/50 transition-colors">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A small circular avatar of an elderly man with silver hair and glasses, wearing a neutral grey knit sweater. The lighting is soft and even, suggesting a professional yet approachable identity. Solid light blue background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcNwiotq_1rlZ298ey7hlzbpe0THs7liJOJHXGmWUfkWea-56MaY1UMKYzPyx1bIgcyV97-JntlajOmMnHlljWIdvUWykuMXEsYVDgJWoO-YA4ZdokCdnFr0cAFvZg45PFAUnhTdGOUw0NJxeyu1yP47GrN7ZDyvywidD0CzNTSfGG8dZp4M9mWB7Bfu-7dQMy1Uyx6v2hhCDUQAIMYKfkdnWCi-h_MYlt_w7YI9TWZZlO7ZsHEx4T"/>
+<div>
+<p class="font-bold text-body-md">Robert Miller</p>
+<p class="text-[11px] text-on-surface-variant">CIT-11283</p>
+</div>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant md:text-on-surface">
+<span class="material-symbols-outlined text-[16px] md:hidden">location_on</span>
+<span class="text-body-md">Austin, TX</span>
+</div>
+<div>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-container text-on-secondary-container border border-secondary/10">Status Update</span>
+</div>
+<div class="text-right text-on-surface-variant text-[12px] italic">15 mins ago</div>
+</div>
+<!-- Row 3 -->
+<div class="p-4 md:px-6 md:py-4 grid grid-cols-1 md:grid-cols-4 items-center gap-4 hover:bg-surface-container-high/50 transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-dim flex items-center justify-center text-outline">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<p class="font-bold text-body-md">Elena Rodriguez</p>
+<p class="text-[11px] text-on-surface-variant">CIT-44590</p>
+</div>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant md:text-on-surface">
+<span class="material-symbols-outlined text-[16px] md:hidden">location_on</span>
+<span class="text-body-md">Chicago, IL</span>
+</div>
+<div>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-tertiary-fixed text-on-tertiary-fixed border border-tertiary/10">New Account</span>
+</div>
+<div class="text-right text-on-surface-variant text-[12px] italic">42 mins ago</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface/90 backdrop-blur-xl border-t border-outline-variant/30 shadow-lg">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-label-md font-label-md mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="text-label-md font-label-md mt-1">New</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="text-label-md font-label-md mt-1">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="text-label-md font-label-md mt-1">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md font-label-md mt-1">Settings</span>
+</a>
+</nav>
+<!-- Footer (Desktop) -->
+<footer class="hidden md:flex w-full py-xl px-lg bg-surface-container-lowest border-t border-outline-variant/50 flex-col md:flex-row justify-between items-center gap-md">
+<div>
+<h4 class="text-headline-sm font-headline-sm font-bold text-on-surface mb-2">GovResolve Portal</h4>
+<p class="text-body-md text-on-surface-variant">© 2024 GovResolve Portal. All rights reserved.</p>
+</div>
+<div class="flex gap-lg">
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Support</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Accessibility</a>
+</div>
+</footer>
+<script>
+        // Micro-interactions for dashboard elements
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const icon = card.querySelector('.material-symbols-outlined');
+                if (icon) icon.classList.add('scale-110');
+            });
+            card.addEventListener('mouseleave', () => {
+                const icon = card.querySelector('.material-symbols-outlined');
+                if (icon) icon.classList.remove('scale-110');
+            });
+        });
+
+        // Simulating some dynamic behavior for stats
+        // (removed — stats are now populated from real Firestore data, see module script below)
+    </script>
+    <script type="module">
+        import { getAllComplaints, getAllUsers } from "../assets/api.js";
+
+        async function loadAdminStats() {
+            try {
+                const [complaints, users] = await Promise.all([getAllComplaints(500), getAllUsers()]);
+
+                const pending = complaints.filter((c) => c.status === 'Pending').length;
+                const assigned = complaints.filter((c) => !!c.assignedTo).length;
+                const resolved = complaints.filter((c) => c.status === 'Resolved').length;
+                const staff = users.filter((u) => u.role === 'staff').length;
+
+                document.getElementById('adminStatTotal').textContent = complaints.length.toLocaleString();
+                document.getElementById('adminStatPending').textContent = pending.toLocaleString();
+                document.getElementById('adminStatAssigned').textContent = assigned.toLocaleString();
+                document.getElementById('adminStatResolved').textContent = resolved.toLocaleString();
+                document.getElementById('adminStatUsers').textContent = users.length.toLocaleString();
+                document.getElementById('adminStatStaff').textContent = staff.toLocaleString();
+            } catch (err) {
+                console.error('Failed to load admin stats:', err);
+            }
+        }
+
+        loadAdminStats();
+    </script>
+</body></html>

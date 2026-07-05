@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Staff Dashboard - Smart Resolve</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.5);
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.08);
+        }
+        .tap-highlight-transparent {
+            -webkit-tap-highlight-color: transparent;
+        }
+        .sidebar-active {
+            background-color: #d0e1fb; /* secondary-container from config */
+            color: #54647a; /* on-secondary-container */
+            font-weight: 700;
+        }
+        .status-badge {
+            padding: 2px 8px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "background": "#faf8ff",
+                      "on-tertiary-fixed-variant": "#7d2d00",
+                      "on-primary": "#ffffff",
+                      "on-secondary-fixed-variant": "#38485d",
+                      "surface-container-high": "#e7e7f3",
+                      "surface": "#faf8ff",
+                      "surface-variant": "#e1e2ed",
+                      "tertiary": "#943700",
+                      "on-primary-fixed": "#00174b",
+                      "on-secondary": "#ffffff",
+                      "secondary": "#505f76",
+                      "on-secondary-container": "#54647a",
+                      "on-background": "#191b23",
+                      "tertiary-fixed": "#ffdbcd",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "error": "#ba1a1a",
+                      "error-container": "#ffdad6",
+                      "primary-fixed": "#dbe1ff",
+                      "primary-container": "#2563eb",
+                      "secondary-container": "#d0e1fb",
+                      "on-surface-variant": "#434655",
+                      "outline-variant": "#c3c6d7",
+                      "surface-container-highest": "#e1e2ed",
+                      "on-surface": "#191b23",
+                      "primary": "#004ac6",
+                      "surface-tint": "#0053db",
+                      "outline": "#737686",
+                      "inverse-primary": "#b4c5ff",
+                      "on-error": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "surface-dim": "#d9d9e5",
+                      "on-secondary-fixed": "#0b1c30",
+                      "tertiary-container": "#bc4800"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "xl": "40px",
+                      "container-max": "1440px",
+                      "unit": "4px",
+                      "sm": "8px",
+                      "lg": "24px",
+                      "md": "16px",
+                      "margin-mobile": "16px",
+                      "xs": "4px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "body-lg": ["Inter"],
+                      "label-md": ["Inter"],
+                      "display-lg": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "body-md": ["Inter"],
+                      "headline-sm": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "headline-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen">
+<!-- Top Navigation Shell -->
+<header class="bg-surface/80 backdrop-blur-md sticky top-0 z-50 border-b border-outline-variant/50 shadow-sm">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-lg max-w-container-max mx-auto h-16">
+<div class="flex items-center gap-md">
+<button class="md:hidden p-2 hover:bg-surface-container-low transition-colors rounded-full">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">Smart Resolve</h1>
+</div>
+<nav class="hidden md:flex gap-lg">
+<a class="text-primary font-semibold text-label-md transition-colors hover:text-primary-container" href="#">Dashboard</a>
+<a class="text-on-surface-variant text-label-md transition-colors hover:text-primary" href="#">Complaints</a>
+<a class="text-on-surface-variant text-label-md transition-colors hover:text-primary" href="#">Reports</a>
+</nav>
+<div class="flex items-center gap-sm">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a government administrator in a clean office setting, soft natural lighting, high resolution, minimalist professional aesthetic with subtle blue tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdzIMGtahY94IxrVJacdEeSptzqOZWg9mXN0yPtlyJyancowvWK-0t4i2aGmPuDbWMAm_WeCGtI3ZTLbv4IE0JWY_rvuTS0J4BPieQjuSPB5ouPftEMJw3S4MTuc-rJpYEKST2D6xTsH03vwCb8mjchhM9PaxsLfERjJ9v472JWgP4sw1N1JAmW_hPgLfvvcW2w31ipzXsOQyZvBsOD1_PFjgwLmYgZdR9qJSLBddB9A9y1rKVxOhc"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex max-w-container-max mx-auto">
+<!-- Sidebar Navigation -->
+<aside class="hidden md:flex flex-col w-72 h-[calc(100vh-64px)] bg-surface border-r border-outline-variant/20 py-lg px-md sticky top-16">
+<div class="mb-xl px-2">
+<div class="flex items-center gap-4 mb-2">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+<div>
+<p class="font-headline-sm text-on-surface">Alex Morgan</p>
+<p class="text-label-md text-on-surface-variant">Senior Administrator</p>
+</div>
+</div>
+<p class="text-[11px] font-bold uppercase tracking-wider text-outline px-1">Dept. of Justice</p>
+</div>
+<nav class="flex flex-col gap-xs">
+<a class="flex items-center gap-4 bg-secondary-container text-on-secondary-container font-bold rounded-lg px-4 py-3 transition-all" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">edit_document</span>
+<span class="text-body-md">Submit Complaint</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">folder_shared</span>
+<span class="text-body-md">My Records</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">mail</span>
+<span class="text-body-md">Inbox</span>
+<span class="ml-auto bg-primary text-on-primary text-[10px] px-2 py-0.5 rounded-full">4</span>
+</a>
+<div class="my-md border-t border-outline-variant/20"></div>
+<a class="flex items-center gap-4 text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">tune</span>
+<span class="text-body-md">System Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-margin-mobile md:px-lg py-xl overflow-hidden">
+<!-- Header Section -->
+<div class="mb-xl">
+<h2 class="text-headline-lg font-headline-lg text-on-surface mb-sm">Staff Overview</h2>
+<p class="text-body-lg text-on-surface-variant">Manage your assigned cases and operational throughput.</p>
+</div>
+<!-- Bento Grid - KPIs -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg mb-xl">
+<!-- Assigned Complaints -->
+<div class="glass-card p-lg rounded-xl flex items-center justify-between">
+<div>
+<p class="text-label-md text-on-surface-variant font-semibold mb-xs">Assigned Complaints</p>
+<p class="text-display-lg font-display-lg text-primary" id="staffStatAssigned">—</p>
+</div>
+<div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">assignment</span>
+</div>
+</div>
+<!-- Pending Actions -->
+<div class="glass-card p-lg rounded-xl flex items-center justify-between">
+<div>
+<p class="text-label-md text-on-surface-variant font-semibold mb-xs">Pending Review</p>
+<p class="text-display-lg font-display-lg text-tertiary" id="staffStatPending">—</p>
+</div>
+<div class="w-14 h-14 bg-tertiary-fixed/30 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-3xl">pending_actions</span>
+</div>
+</div>
+<!-- Completed Tasks -->
+<div class="glass-card p-lg rounded-xl flex items-center justify-between">
+<div>
+<p class="text-label-md text-on-surface-variant font-semibold mb-xs">Completed Monthly</p>
+<p class="text-display-lg font-display-lg text-on-secondary-fixed-variant" id="staffStatCompleted">—</p>
+</div>
+<div class="w-14 h-14 bg-secondary-fixed rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-3xl">task_alt</span>
+</div>
+</div>
+</div>
+<!-- Dashboard Content: Table & Actions -->
+<div class="glass-card rounded-xl overflow-hidden border border-outline-variant/30">
+<div class="px-lg py-md border-b border-outline-variant/30 bg-surface-container-low flex justify-between items-center">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Active Assignments</h3>
+<div class="flex gap-sm">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface rounded-lg border border-outline-variant focus:ring-2 focus:ring-primary/20 focus:border-primary text-body-md transition-all" placeholder="Filter cases..." type="text"/>
+</div>
+<button class="bg-primary text-on-primary px-lg py-2 rounded-lg text-label-md font-semibold hover:bg-primary-container transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+                            Sort
+                        </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-highest/30">
+<th class="px-lg py-md text-label-md text-on-surface-variant font-bold uppercase tracking-wider">Case ID</th>
+<th class="px-lg py-md text-label-md text-on-surface-variant font-bold uppercase tracking-wider">Citizen Name</th>
+<th class="px-lg py-md text-label-md text-on-surface-variant font-bold uppercase tracking-wider">Subject</th>
+<th class="px-lg py-md text-label-md text-on-surface-variant font-bold uppercase tracking-wider">Status</th>
+<th class="px-lg py-md text-label-md text-on-surface-variant font-bold uppercase tracking-wider">Priority</th>
+<th class="px-lg py-md text-label-md text-on-surface-variant font-bold uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20" id="staffCaseRows">
+<!-- Case Row 1 (fallback, replaced by script) -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-lg text-body-md font-semibold text-primary">#CR-4029</td>
+<td class="px-lg py-lg text-body-md">Sarah Jenkins</td>
+<td class="px-lg py-lg text-body-md">Public Transit Delay Policy</td>
+<td class="px-lg py-lg">
+<span class="status-badge bg-primary/10 text-primary">In Progress</span>
+</td>
+<td class="px-lg py-lg">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="text-label-md">High</span>
+</div>
+</td>
+<td class="px-lg py-lg text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="flex items-center gap-1 text-primary hover:bg-primary/5 px-2 py-1 rounded transition-colors text-label-md font-bold">
+<span class="material-symbols-outlined text-md">update</span> Update Status
+                                        </button>
+<button class="flex items-center gap-1 text-on-surface-variant hover:bg-surface-container-high px-2 py-1 rounded transition-colors text-label-md font-bold">
+<span class="material-symbols-outlined text-md">note_add</span> Add Notes
+                                        </button>
+</div>
+</td>
+</tr>
+<!-- Case Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-lg text-body-md font-semibold text-primary">#CR-4031</td>
+<td class="px-lg py-lg text-body-md">Robert Chen</td>
+<td class="px-lg py-lg text-body-md">Property Tax Assessment Error</td>
+<td class="px-lg py-lg">
+<span class="status-badge bg-tertiary-fixed/40 text-on-tertiary-fixed-variant">Pending Review</span>
+</td>
+<td class="px-lg py-lg">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="text-label-md">Medium</span>
+</div>
+</td>
+<td class="px-lg py-lg text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="flex items-center gap-1 text-primary hover:bg-primary/5 px-2 py-1 rounded transition-colors text-label-md font-bold">
+<span class="material-symbols-outlined text-md">update</span> Update Status
+                                        </button>
+<button class="flex items-center gap-1 text-on-surface-variant hover:bg-surface-container-high px-2 py-1 rounded transition-colors text-label-md font-bold">
+<span class="material-symbols-outlined text-md">note_add</span> Add Notes
+                                        </button>
+</div>
+</td>
+</tr>
+<!-- Case Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-lg text-body-md font-semibold text-primary">#CR-4035</td>
+<td class="px-lg py-lg text-body-md">Elena Rodriguez</td>
+<td class="px-lg py-lg text-body-md">Business Permit Renewal Delay</td>
+<td class="px-lg py-lg">
+<span class="status-badge bg-primary/10 text-primary">In Progress</span>
+</td>
+<td class="px-lg py-lg">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="text-label-md">High</span>
+</div>
+</td>
+<td class="px-lg py-lg text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="flex items-center gap-1 text-primary hover:bg-primary/5 px-2 py-1 rounded transition-colors text-label-md font-bold">
+<span class="material-symbols-outlined text-md">update</span> Update Status
+                                        </button>
+<button class="flex items-center gap-1 text-on-surface-variant hover:bg-surface-container-high px-2 py-1 rounded transition-colors text-label-md font-bold">
+<span class="material-symbols-outlined text-md">note_add</span> Add Notes
+                                        </button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-lg py-md border-t border-outline-variant/30 flex justify-between items-center bg-surface-container-lowest">
+<p class="text-label-md text-on-surface-variant">Showing 1 to 3 of 5 active cases</p>
+<div class="flex gap-xs">
+<button class="p-2 rounded hover:bg-surface-container-low disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="px-3 py-1 rounded bg-primary text-on-primary text-label-md font-bold">1</button>
+<button class="px-3 py-1 rounded hover:bg-surface-container-low text-label-md">2</button>
+<button class="p-2 rounded hover:bg-surface-container-low">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Task Quick Add Section -->
+<div class="mt-xl grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="glass-card p-lg rounded-xl">
+<h4 class="text-headline-sm font-headline-sm mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">priority_high</span>
+                        Urgent Reminders
+                    </h4>
+<div class="space-y-md">
+<div class="flex gap-md items-start">
+<div class="w-1 bg-error h-full min-h-[40px] rounded-full"></div>
+<div>
+<p class="text-body-md font-semibold">Response required for Case #CR-3990</p>
+<p class="text-label-md text-on-surface-variant">Overdue by 2 hours</p>
+</div>
+</div>
+<div class="flex gap-md items-start">
+<div class="w-1 bg-tertiary h-full min-h-[40px] rounded-full"></div>
+<div>
+<p class="text-body-md font-semibold">Department sync at 2:00 PM</p>
+<p class="text-label-md text-on-surface-variant">Review queue redistribution</p>
+</div>
+</div>
+</div>
+</div>
+<div class="glass-card p-lg rounded-xl relative overflow-hidden group">
+<div class="relative z-10">
+<h4 class="text-headline-sm font-headline-sm mb-md">Daily Productivity</h4>
+<p class="text-body-md mb-lg text-on-surface-variant">You've resolved 15% more cases today than your average. Keep it up!</p>
+<div class="w-full bg-surface-container-high h-2 rounded-full mb-2">
+<div class="bg-primary h-2 rounded-full transition-all duration-1000" style="width: 78%"></div>
+</div>
+<div class="flex justify-between">
+<span class="text-label-md font-bold text-primary">78% Daily Goal</span>
+<span class="text-label-md text-on-surface-variant">18/23 Tasks</span>
+</div>
+</div>
+<!-- Decorative background graphic -->
+<div class="absolute -right-8 -bottom-8 opacity-10 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-[120px] text-primary">trending_up</span>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer Shell -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant/50 w-full py-xl px-lg mt-auto">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-md">
+<div>
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface">GovResolve Portal</span>
+<p class="text-body-md text-on-surface-variant mt-1">© 2024 GovResolve Portal. All rights reserved.</p>
+</div>
+<div class="flex gap-lg">
+<a class="text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Support</a>
+<a class="text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Accessibility</a>
+</div>
+</div>
+</footer>
+<!-- Mobile Bottom Navigation Shell -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface/90 backdrop-blur-xl border-t border-outline-variant/30 shadow-lg rounded-t-xl">
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 tap-highlight-transparent active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-label-md">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 tap-highlight-transparent active:scale-90 transition-transform">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="text-label-md">New</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 tap-highlight-transparent active:scale-90 transition-transform">
+<span class="material-symbols-outlined">history</span>
+<span class="text-label-md">History</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 tap-highlight-transparent active:scale-90 transition-transform">
+<span class="material-symbols-outlined">notifications</span>
+<span class="text-label-md">Alerts</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 tap-highlight-transparent active:scale-90 transition-transform">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md">Settings</span>
+</button>
+</nav>
+<script>
+        // Simple Micro-interactions
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.style.transform = 'scale(0.96)';
+            });
+            el.addEventListener('mouseup', () => {
+                el.style.transform = '';
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = '';
+            });
+        });
+
+        // Search Filter Interaction (Mock)
+        const searchInput = document.querySelector('input[type="text"]');
+        if(searchInput) {
+            searchInput.addEventListener('focus', () => {
+                searchInput.parentElement.classList.add('scale-105');
+                searchInput.parentElement.classList.add('transition-transform');
+            });
+            searchInput.addEventListener('blur', () => {
+                searchInput.parentElement.classList.remove('scale-105');
+            });
+        }
+    </script>
+    <script type="module">
+        import { getAllComplaints, updateComplaintStatus, addNotification } from "../assets/api.js";
+        import { requireSession } from "../assets/session.js";
+
+        const user = requireSession();
+
+        const nextStatus = { 'Pending': 'In Progress', 'In Progress': 'Resolved', 'Resolved': 'Resolved' };
+        const statusBadgeClass = {
+            'Pending': 'bg-tertiary-fixed/40 text-on-tertiary-fixed-variant',
+            'In Progress': 'bg-primary/10 text-primary',
+            'Resolved': 'bg-green-100 text-green-700',
+        };
+        const priorityDot = { low: 'bg-outline-variant', medium: 'bg-secondary', high: 'bg-error', urgent: 'bg-error' };
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        async function loadStaffDashboard() {
+            const tbody = document.getElementById('staffCaseRows');
+            try {
+                const complaints = await getAllComplaints(200);
+                const active = complaints.filter((c) => c.status !== 'Resolved');
+                const resolved = complaints.filter((c) => c.status === 'Resolved');
+                const pending = complaints.filter((c) => c.status === 'Pending');
+
+                document.getElementById('staffStatAssigned').textContent = active.length;
+                document.getElementById('staffStatPending').textContent = pending.length;
+                document.getElementById('staffStatCompleted').textContent = resolved.length;
+
+                if (complaints.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" class="px-lg py-lg text-center text-on-surface-variant">No complaints in the system yet.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = complaints.map((c) => `
+                    <tr class="hover:bg-surface-container-low transition-colors group" data-id="${c.id}">
+                        <td class="px-lg py-lg text-body-md font-semibold text-primary">#${c.id.slice(-6).toUpperCase()}</td>
+                        <td class="px-lg py-lg text-body-md">${escapeHtml(c.userName || 'Citizen')}</td>
+                        <td class="px-lg py-lg text-body-md">${escapeHtml(c.title || 'Untitled')}</td>
+                        <td class="px-lg py-lg"><span class="status-badge ${statusBadgeClass[c.status] || statusBadgeClass['Pending']}">${escapeHtml(c.status || 'Pending')}</span></td>
+                        <td class="px-lg py-lg">
+                            <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 rounded-full ${priorityDot[c.priority] || priorityDot.low}"></div>
+                                <span class="text-label-md">${escapeHtml(c.priority || 'low')}</span>
+                            </div>
+                        </td>
+                        <td class="px-lg py-lg text-right">
+                            <div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <button class="update-status-btn flex items-center gap-1 text-primary hover:bg-primary/5 px-2 py-1 rounded transition-colors text-label-md font-bold" ${c.status === 'Resolved' ? 'disabled' : ''}>
+                                    <span class="material-symbols-outlined text-md">update</span> ${c.status === 'Resolved' ? 'Resolved' : 'Advance to ' + (nextStatus[c.status] || 'In Progress')}
+                                </button>
+                                <a href="../complaint_details/code.html?id=${c.id}" class="flex items-center gap-1 text-on-surface-variant hover:bg-surface-container-high px-2 py-1 rounded transition-colors text-label-md font-bold">
+                                    <span class="material-symbols-outlined text-md">visibility</span> View
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+
+                tbody.querySelectorAll('.update-status-btn').forEach((btn) => {
+                    btn.addEventListener('click', async (e) => {
+                        const row = e.target.closest('tr');
+                        const id = row.getAttribute('data-id');
+                        const complaint = complaints.find((c) => c.id === id);
+                        const newStatus = nextStatus[complaint.status] || 'In Progress';
+
+                        btn.disabled = true;
+                        try {
+                            await updateComplaintStatus(id, newStatus, `Status advanced by staff.`, user ? user.fullName : 'Staff');
+                            if (complaint.userId && complaint.userId !== 'guest') {
+                                await addNotification(complaint.userId, 'Complaint Status Updated', `Your complaint "${complaint.title}" is now "${newStatus}".`);
+                            }
+                            loadStaffDashboard();
+                        } catch (err) {
+                            console.error(err);
+                            alert('Failed to update status: ' + err.message);
+                            btn.disabled = false;
+                        }
+                    });
+                });
+            } catch (err) {
+                console.error(err);
+                tbody.innerHTML = `<tr><td colspan="6" class="px-lg py-lg text-center text-error">Failed to load complaints: ${escapeHtml(err.message)}</td></tr>`;
+            }
+        }
+
+        loadStaffDashboard();
+    </script>
+</body></html>

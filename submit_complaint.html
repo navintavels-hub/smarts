@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Submit Complaint | Smart Resolve</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Design System Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "background": "#faf8ff",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "surface-container-high": "#e7e7f3",
+                    "surface": "#faf8ff",
+                    "surface-variant": "#e1e2ed",
+                    "tertiary": "#943700",
+                    "on-primary-fixed": "#00174b",
+                    "on-secondary": "#ffffff",
+                    "secondary": "#505f76",
+                    "on-secondary-container": "#54647a",
+                    "on-background": "#191b23",
+                    "tertiary-fixed": "#ffdbcd",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "error": "#ba1a1a",
+                    "error-container": "#ffdad6",
+                    "primary-fixed": "#dbe1ff",
+                    "primary-container": "#2563eb",
+                    "secondary-container": "#d0e1fb",
+                    "on-surface-variant": "#434655",
+                    "outline-variant": "#c3c6d7",
+                    "surface-container-highest": "#e1e2ed",
+                    "on-surface": "#191b23",
+                    "primary": "#004ac6",
+                    "surface-tint": "#0053db",
+                    "outline": "#737686",
+                    "inverse-primary": "#b4c5ff",
+                    "on-error": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#d9d9e5",
+                    "on-secondary-fixed": "#0b1c30",
+                    "tertiary-container": "#bc4800"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "xl": "40px",
+                    "container-max": "1440px",
+                    "unit": "4px",
+                    "sm": "8px",
+                    "lg": "24px",
+                    "md": "16px",
+                    "margin-mobile": "16px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-sm": ["Plus Jakarta Sans"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(225, 226, 237, 0.5);
+        }
+        .segmented-control input:checked + label {
+            background-color: #2563eb;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .drop-zone-active {
+            border-color: #004ac6;
+            background-color: #dbe1ff;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md">
+<!-- TopAppBar -->
+<header class="bg-surface/80 dark:bg-surface-container-highest/80 backdrop-blur-md border-b border-outline-variant/50 shadow-sm sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-lg max-w-container-max mx-auto py-3">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low transition-colors p-2 rounded-full">menu</button>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">Smart Resolve</h1>
+</div>
+<div class="flex items-center gap-4">
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-3 py-1 rounded-lg text-label-md font-label-md" href="#">Dashboard</a>
+<a class="text-primary font-semibold px-3 py-1 rounded-lg text-label-md font-label-md" href="#">New Complaint</a>
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-3 py-1 rounded-lg text-label-md font-label-md" href="#">History</a>
+</nav>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a senior administrator, Alex Morgan, in a modern office setting. The lighting is soft and natural, emphasizing a trustworthy and approachable demeanor. The style is clean, corporate photography with high-end resolution, matching the Smart Resolve portal's aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIr8-KwnkCBC1B_WkDQm7uYW5eKu1ij9Rj7eTrRsfV-gcyp2T0i9QQkENDiZrSppviKbXajWekb_6Pgh7n2LEwcVT9n_wYxJqASMzCqnGcSLzQqla3VvNSyOwAZE_5piZzAOGFiMAGycZXDCGpjxGwcG1IcnCXythtrnOGnLilCkjYiGhDxxDq-bm8E1833NjFRxBcs97rheUZSIAXN44NlYhEbZcBpdh7wjXlCYuwhjpH_YSJLi_e"/>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-grow w-full max-w-6xl mx-auto px-margin-mobile md:px-lg py-xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+<!-- Left Side: Form Header and Context -->
+<div class="lg:col-span-4 space-y-md">
+<h2 class="text-headline-lg font-headline-lg text-on-background">Submit a Complaint</h2>
+<p class="text-on-surface-variant text-body-md leading-relaxed">
+                    Provide detailed information regarding your issue. Our automated resolution system will route your request to the appropriate department within minutes.
+                </p>
+<div class="glass-card p-lg rounded-xl space-y-md mt-xl">
+<div class="flex items-start gap-md">
+<span class="material-symbols-outlined text-primary mt-1">info</span>
+<div>
+<p class="font-bold text-on-surface">Privacy Guaranteed</p>
+<p class="text-xs text-on-surface-variant">Your data is encrypted and handled under strict GovResolve privacy protocols.</p>
+</div>
+</div>
+<div class="flex items-start gap-md">
+<span class="material-symbols-outlined text-primary mt-1">timer</span>
+<div>
+<p class="font-bold text-on-surface">Average Response</p>
+<p class="text-xs text-on-surface-variant">Standard complaints are acknowledged within 4 business hours.</p>
+</div>
+</div>
+</div>
+<!-- Atmospheric Illustration -->
+<div class="hidden lg:block relative h-64 w-full rounded-xl overflow-hidden mt-xl">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent z-10"></div>
+<img class="w-full h-full object-cover" data-alt="A highly detailed 3D abstract visualization of data nodes connecting smoothly in a clean, brightly lit digital space. Soft blue and white gradients create a modern corporate feel. The lighting is high-key and optimistic, representing clarity and efficient problem-solving in a governmental context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAk_5QvmaelCCmDtFPZGdKMQsOghz2-jbgXKqfF0SNqwaGr8qDYnQpcS3SC1Ki-uNV7rzTPYjqKVHtQfmQhFxM3KnrbJHyfmXNY9VXWsY83-JBHj01eCXrfFXIUkte90jGgEEmw9akGju9DU4fpeVXAq5Wns0zJY_87PcA5s2exJz4Pj1SZ1Vtk7Qis3kMzmN3Yo4k0BsWEMIEk7rSlRl_RLl9bVeeicN12Ebipfy3PryHxUW2nzqYo"/>
+</div>
+</div>
+<!-- Right Side: Complaint Form -->
+<div class="lg:col-span-8">
+<form class="glass-card p-lg md:p-xl rounded-xl shadow-sm space-y-lg" id="complaintForm">
+<!-- Title -->
+<div class="space-y-xs">
+<label class="text-label-md font-label-md text-on-surface-variant block" for="title">Complaint Title</label>
+<input class="w-full bg-surface-container-low border border-outline-variant/50 rounded-lg px-md py-3 text-body-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" id="title" name="title" placeholder="e.g. Broken streetlight on 5th Ave" required="" type="text"/>
+</div>
+<!-- Category & Department Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="space-y-xs">
+<label class="text-label-md font-label-md text-on-surface-variant block" for="category">Category</label>
+<select class="w-full bg-surface-container-low border border-outline-variant/50 rounded-lg px-md py-3 text-body-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all appearance-none cursor-pointer" id="category" name="category">
+<option value="">Select Category</option>
+<option value="infrastructure">Public Infrastructure</option>
+<option value="sanitation">Sanitation &amp; Hygiene</option>
+<option value="safety">Public Safety</option>
+<option value="admin">Administrative Delays</option>
+<option value="other">Other</option>
+</select>
+</div>
+<div class="space-y-xs">
+<label class="text-label-md font-label-md text-on-surface-variant block" for="department">Department</label>
+<input class="w-full bg-surface-container-low border border-outline-variant/50 rounded-lg px-md py-3 text-body-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" id="department" name="department" placeholder="e.g. Public Works" type="text"/>
+</div>
+</div>
+<!-- Priority (Segmented Control) -->
+<div class="space-y-xs">
+<label class="text-label-md font-label-md text-on-surface-variant block">Priority Level</label>
+<div class="flex flex-wrap md:flex-nowrap gap-sm bg-surface-container-high p-1 rounded-xl segmented-control">
+<input checked="" class="hidden" id="low" name="priority" type="radio" value="low"/>
+<label class="flex-1 text-center py-2 px-md rounded-lg text-label-md cursor-pointer transition-all hover:bg-surface-container-highest" for="low">Low</label>
+<input class="hidden" id="medium" name="priority" type="radio" value="medium"/>
+<label class="flex-1 text-center py-2 px-md rounded-lg text-label-md cursor-pointer transition-all hover:bg-surface-container-highest" for="medium">Medium</label>
+<input class="hidden" id="high" name="priority" type="radio" value="high"/>
+<label class="flex-1 text-center py-2 px-md rounded-lg text-label-md cursor-pointer transition-all hover:bg-surface-container-highest" for="high">High</label>
+<input class="hidden" id="urgent" name="priority" type="radio" value="urgent"/>
+<label class="flex-1 text-center py-2 px-md rounded-lg text-label-md cursor-pointer transition-all hover:bg-surface-container-highest" for="urgent">Urgent</label>
+</div>
+</div>
+<!-- Description -->
+<div class="space-y-xs">
+<label class="text-label-md font-label-md text-on-surface-variant block" for="description">Description</label>
+<textarea class="w-full bg-surface-container-low border border-outline-variant/50 rounded-lg px-md py-3 text-body-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all resize-none" id="description" name="description" placeholder="Describe the incident or problem in detail..." rows="4"></textarea>
+</div>
+<!-- Location Input -->
+<div class="space-y-xs">
+<label class="text-label-md font-label-md text-on-surface-variant block" for="location">Incident Location</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border border-outline-variant/50 rounded-lg pl-10 pr-md py-3 text-body-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" id="location" name="location" placeholder="Street address or click icon to pinpoint" type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-primary">location_on</span>
+</div>
+</div>
+<!-- File Upload Area -->
+<div class="space-y-xs">
+<label class="text-label-md font-label-md text-on-surface-variant block">Attachments (Images/Files)</label>
+<div class="border-2 border-dashed border-outline-variant/50 rounded-xl p-xl text-center space-y-sm transition-all cursor-pointer hover:border-primary/50 group" id="dropZone">
+<input class="hidden" id="fileInput" multiple="" type="file"/>
+<span class="material-symbols-outlined text-primary text-4xl group-hover:scale-110 transition-transform">cloud_upload</span>
+<p class="text-body-md text-on-surface">Drag &amp; drop files here or <span class="text-primary font-semibold">Browse</span></p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Max 10MB per file • JPG, PNG, PDF</p>
+</div>
+<div class="flex flex-wrap gap-sm mt-sm" id="fileList"></div>
+</div>
+<!-- Buttons -->
+<div class="flex flex-col md:flex-row gap-md pt-lg">
+<button class="flex-1 bg-primary text-on-primary py-4 px-xl rounded-lg font-bold text-body-md shadow-md hover:opacity-90 active:scale-[0.98] transition-all" type="submit">
+                            Submit Complaint
+                        </button>
+<button class="bg-surface-container-high text-on-surface-variant py-4 px-xl rounded-lg font-semibold text-body-md hover:bg-surface-container-highest active:scale-[0.98] transition-all" id="resetBtn" type="reset">
+                            Reset Form
+                        </button>
+</div>
+</form>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-xl px-lg flex flex-col md:flex-row justify-between items-center gap-md bg-surface-container-lowest border-t border-outline-variant/50 mt-xl">
+<div class="flex flex-col items-center md:items-start">
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface">Smart Resolve</span>
+<p class="text-label-md font-label-md text-on-surface-variant opacity-80">© 2024 GovResolve Portal. All rights reserved.</p>
+</div>
+<div class="flex gap-lg">
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md" href="#">Support</a>
+</div>
+</footer>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface/90 backdrop-blur-xl border-t border-outline-variant/30 shadow-lg">
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+<span class="text-label-md">New</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1">
+<span class="material-symbols-outlined">history</span>
+<span class="text-label-md">History</span>
+</div>
+</nav>
+<script>
+        // File Upload Micro-interactions
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const fileList = document.getElementById('fileList');
+
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('drop-zone-active');
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => {
+                dropZone.classList.remove('drop-zone-active');
+            });
+        });
+
+        fileInput.addEventListener('change', handleFiles);
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            handleFiles({ target: { files: e.dataTransfer.files } });
+        });
+
+        function handleFiles(e) {
+            const files = Array.from(e.target.files);
+            files.forEach(file => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'flex items-center gap-2 bg-surface-container-high px-3 py-1 rounded-full text-xs font-medium text-on-surface';
+                fileItem.innerHTML = `
+                    <span class="material-symbols-outlined text-[16px]">attachment</span>
+                    <span class="truncate max-w-[100px]">${file.name}</span>
+                    <button type="button" class="material-symbols-outlined text-[16px] hover:text-error transition-colors" onclick="this.parentElement.remove()">close</button>
+                `;
+                fileList.appendChild(fileItem);
+            });
+        }
+
+        // Reset Logic
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            fileList.innerHTML = '';
+        });
+    </script>
+    <script type="module">
+        import { submitComplaint, addNotification } from "../assets/api.js";
+        import { getSession } from "../assets/session.js";
+
+        const form = document.getElementById('complaintForm');
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerText;
+        const user = getSession();
+
+        // Pre-select category if arriving from the categories page (?category=...)
+        const urlParams = new URLSearchParams(window.location.search);
+        const preselectedCategory = urlParams.get('category');
+        if (preselectedCategory) {
+            const categorySelect = document.getElementById('category');
+            if ([...categorySelect.options].some((o) => o.value === preselectedCategory)) {
+                categorySelect.value = preselectedCategory;
+            }
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const title = document.getElementById('title').value.trim();
+            if (!title) {
+                alert('Please enter a complaint title.');
+                return;
+            }
+
+            const category = document.getElementById('category').value;
+            const department = document.getElementById('department').value.trim();
+            const priority = (form.querySelector('input[name="priority"]:checked') || {}).value || 'low';
+            const description = document.getElementById('description').value.trim();
+            const location = document.getElementById('location').value.trim();
+            const attachmentNames = Array.from(document.getElementById('fileList').querySelectorAll('span.truncate'))
+                .map((el) => el.textContent);
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Processing...';
+
+            try {
+                const complaintId = await submitComplaint({
+                    title,
+                    category,
+                    department,
+                    priority,
+                    description,
+                    location,
+                    attachmentNames,
+                    userId: user ? user.id : 'guest',
+                    userName: user ? user.fullName : 'Guest User',
+                });
+
+                if (user && user.id && user.id !== 'guest') {
+                    await addNotification(user.id, 'Complaint Submitted', `Your complaint "${title}" was submitted and is now Pending review.`);
+                }
+
+                submitBtn.classList.remove('bg-primary');
+                submitBtn.classList.add('bg-green-600');
+                submitBtn.innerText = 'Success! Redirecting...';
+
+                setTimeout(() => {
+                    alert('Complaint submitted successfully! Your tracking ID is #' + complaintId.slice(-6).toUpperCase());
+                    window.location.href = '../my_complaints/code.html';
+                }, 900);
+            } catch (err) {
+                console.error(err);
+                alert('Something went wrong submitting your complaint: ' + err.message);
+                submitBtn.disabled = false;
+                submitBtn.innerText = originalText;
+            }
+        });
+    </script>
+</body></html>
